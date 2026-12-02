@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>حمورابي — تتبّع مباشر</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<style>
+  html,body{margin:0;height:100%;background:#0c121b;color:#edf2f8;font-family:system-ui,"Segoe UI",Tahoma,sans-serif}
+  #map{position:absolute;inset:0}
+  .card{position:absolute;inset-inline:12px;bottom:14px;z-index:2;background:rgba(16,23,34,.9);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:14px 16px;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+  h1{margin:0 0 4px;font-size:20px}.mute{color:#8e9bb0;font-size:13px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .b{flex:1;min-width:120px;text-align:center;padding:12px;border-radius:16px;background:#f59e3b;color:#1d1204;font-weight:800;text-decoration:none}
+  .b.s{background:#1f2a3b;color:#edf2f8}
+  .big{font-size:26px;font-weight:900;color:#f59e3b}
+  .car{width:44px;height:44px;border-radius:50%;background:#f59e3b;border:4px solid #fff;box-shadow:0 0 0 8px rgba(245,158,59,.25);display:grid;place-items:center}
+  .car svg{width:22px;height:22px;fill:#1d1204}
+  .brand{position:absolute;top:12px;inset-inline-end:12px;z-index:2;background:rgba(16,23,34,.85);padding:6px 12px;border-radius:14px;font-weight:800}
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div class="brand">حمورابي</div>
+<div class="card" id="card"><h1 id="nm">جارِ التحميل…</h1><div class="mute" id="sub"></div>
+  <div class="row"><div style="flex:1"><div class="mute">السرعة</div><div class="big" id="spd">—</div></div><div style="flex:1"><div class="mute">الوصول المتوقع</div><div class="big" id="eta">—</div></div></div>
+  <div class="row"><a class="b" id="gm" target="_blank" rel="noopener">فتح في خرائط Google</a><a class="b s" href="https://github.com/Alkaraonge/Hammurabi-Releases/releases/latest/download/Hammurabi.apk">تنزيل حمورابي</a></div>
+  <div class="mute" style="margin-top:10px;text-align:center">حمورابي — تطوير أحمد عبد الكريم</div>
+</div>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script>
+(function () {
+  const SB = 'https://zvpsqtojebktrhrfsbgg.supabase.co', KEY = 'sb_publishable_fuKYMjMaAeTyc16FVsF2hQ_RXALq8Ik';
+  const id = new URLSearchParams(location.search).get('s') || '';
+  const $ = (q) => document.querySelector(q);
+  if (!/^[0-9a-f-]{36}$/i.test(id)) { $('#nm').textContent = 'رابط غير صحيح'; return; }
+  const map = new maplibregl.Map({ container: 'map', style: 'https://tiles.openfreemap.org/styles/liberty', center: [44.33, 32.0], zoom: 5, attributionControl: true });
+  const el = document.createElement('div'); el.className = 'car'; el.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 2 4 21l8-4 8 4z"/></svg>';
+  const mk = new maplibregl.Marker({ element: el, rotationAlignment: 'map' });
+  let dmk = null, first = true;
+  const ago = (t) => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'الآن' : 'قبل ' + m + ' دقيقة'; };
+  async function tick() {
+    try {
+      const r = await fetch(SB + '/rest/v1/rpc/share_get', { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ sid: id }) });
+      const j = (await r.json())[0];
+      if (!j) { $('#nm').textContent = 'انتهت المشاركة أو الرابط غير موجود'; return; }
+      $('#nm').textContent = (j.nick || 'سائق') + (j.active ? ' — مباشر' : ' — انتهت المشاركة');
+      $('#sub').textContent = (j.dest ? 'رايح إلى ' + j.dest + ' • ' : '') + 'آخر تحديث ' + ago(new Date(j.updated).getTime());
+      $('#spd').textContent = Math.round((j.spd || 0) * 3.6) + ' كم/س';
+      $('#eta').textContent = j.eta ? new Date(j.eta).toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit' }) : '—';
+      if (j.lat != null) {
+        mk.setLngLat([j.lng, j.lat]).setRotation(j.hdg || 0).addTo(map);
+        $('#gm').href = 'https://www.google.com/maps?q=' + j.lat + ',' + j.lng;
+        if (first) { map.jumpTo({ center: [j.lng, j.lat], zoom: 14 }); first = false; } else map.easeTo({ center: [j.lng, j.lat], duration: 1200 });
+      }
+      if (j.dlat != null && !dmk) dmk = new maplibregl.Marker({ color: '#3b82f6' }).setLngLat([j.dlng, j.dlat]).addTo(map);
+      if (!j.active) return;
+    } catch (e) { $('#sub').textContent = 'تعذّر الاتصال — إعادة المحاولة…'; }
+    setTimeout(tick, 5000);
+  }
+  tick();
+})();
+</script>
+</body>
+</html>

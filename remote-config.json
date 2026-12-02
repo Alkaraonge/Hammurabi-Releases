@@ -1,9 +1,9 @@
 {
   "_comment": "إعدادات حمورابي عن بُعد — عدّل هذا الملف على GitHub وكل التطبيقات تتبعه خلال 10 دقائق بدون تحديث",
-  "latest": "1.4.0",
+  "latest": "1.4.1",
   "minVersion": "1.0.0",
   "apk": "https://github.com/Alkaraonge/Hammurabi-Releases/releases/latest/download/Hammurabi.apk",
-  "notes": "حمورابي 1.4: بلاغات عراقية (سيطرة، حفرة، طريق مغلق، موكب)، تنبيه الحفر قبل 1 كم، وضع الزيارة، القافلة والرسائل الصوتية، مشاركة الموقع المباشر، كشف الحوادث، تنبيه التعب والطقس، المنافذ الحدودية، أسعار الوقود، النقاط وأفضل السواق، أوامر صوتية بالعراقي، 10 لغات وستايلات جديدة.",
+  "notes": "حمورابي 1.4.1: سعر صرف الدولار المحلي ومحوّل العملة، إصلاح توقف التطبيق والشاشة السوداء، خريطة تضاريس جديدة، إصلاحات شاشة السيارة.",
   "notice": "",
   "endpoints": {
     "tiles": "https://tiles.openfreemap.org/planet",
@@ -22,5 +22,14 @@
       "https://maps.mail.ru/osm/tools/overpass/api/interpreter"
     ]
   },
-  "followUrl": "https://alkaraonge.github.io/Hammurabi-Releases/follow.html"
+  "followUrl": "https://alkaraonge.github.io/Hammurabi-Releases/follow.html",
+  "usd": {
+    "_comment": "سعر الدولار: market = دينار لكل 100 دولار حسب المدينة، official = السعر الرسمي للدولار الواحد. عدّل الأرقام وحدّث updated",
+    "official": 1520,
+    "market": {
+      "baghdad": 170000,
+      "erbil": 170000
+    },
+    "updated": "2026-11-22T08:00:00Z"
+  }
 }

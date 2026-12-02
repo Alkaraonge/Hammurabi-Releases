@@ -1,9 +1,9 @@
 {
   "_comment": "إعدادات حمورابي عن بُعد — عدّل هذا الملف على GitHub وكل التطبيقات تتبعه خلال 10 دقائق بدون تحديث",
-  "latest": "1.4.1",
+  "latest": "1.4.2",
   "minVersion": "1.0.0",
   "apk": "https://github.com/Alkaraonge/Hammurabi-Releases/releases/latest/download/Hammurabi.apk",
-  "notes": "حمورابي 1.4.1: سعر صرف الدولار المحلي ومحوّل العملة، إصلاح توقف التطبيق والشاشة السوداء، خريطة تضاريس جديدة، إصلاحات شاشة السيارة.",
+  "notes": "حمورابي 1.4.2: التحديثات تنزل وتتثبت تلقائياً، وسعر الدولار المحلي يتحدث كل ساعة من مصادر موثوقة.",
   "notice": "",
   "endpoints": {
     "tiles": "https://tiles.openfreemap.org/planet",
@@ -31,5 +31,11 @@
       "erbil": 170000
     },
     "updated": "2026-11-22T08:00:00Z"
+  },
+  "latestCode": 9,
+  "web": {
+    "v": 15,
+    "minCode": 9,
+    "url": "https://github.com/Alkaraonge/Hammurabi-Releases/releases/download/v1.4.2/web.zip"
   }
 }

@@ -1,9 +1,9 @@
 {
   "_comment": "إعدادات حمورابي عن بُعد — عدّل هذا الملف على GitHub وكل التطبيقات تتبعه خلال 10 دقائق بدون تحديث",
-  "latest": "1.4.3",
+  "latest": "1.5.0",
   "minVersion": "1.0.0",
-  "apk": "https://github.com/Alkaraonge/Hammurabi-Releases/releases/latest/download/Hammurabi.apk",
-  "notes": "حمورابي 1.4.3: تنبيه «تحديث جديد متوفّر» مع زر حدّث وشريط تقدّم، وقسم «تحديث التطبيق» بالإعدادات.",
+  "apk": "https://github.com/Alkaraonge/Hammurabi-Releases/releases/download/v1.5.0/Hammurabi.apk",
+  "notes": "العملات والذهب لكل الدول (محلي ورسمي)، وتحديثات بنفس نظام TV LIVE VIP",
   "notice": "",
   "endpoints": {
     "tiles": "https://tiles.openfreemap.org/planet",
@@ -41,10 +41,18 @@
     ],
     "auto": true
   },
-  "latestCode": 10,
+  "latestCode": 11,
+  "pending": {
+    "latest": "1.5.0",
+    "latestCode": 11,
+    "apk": "https://github.com/Alkaraonge/Hammurabi-Releases/releases/download/v1.5.0/Hammurabi.apk",
+    "notes": "العملات والذهب لكل الدول (محلي ورسمي)، وتحديثات بنفس نظام TV LIVE VIP"
+  },
+  "rollout": 100,
+  "paused": false,
   "web": {
-    "v": 17,
-    "minCode": 10,
-    "url": "https://github.com/Alkaraonge/Hammurabi-Releases/releases/download/web-17/web.zip"
+    "v": 18,
+    "minCode": 11,
+    "url": "https://github.com/Alkaraonge/Hammurabi-Releases/releases/download/v1.5.0/web.zip"
   }
 }

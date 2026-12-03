@@ -1,9 +1,9 @@
 {
   "_comment": "إعدادات حمورابي عن بُعد — عدّل هذا الملف على GitHub وكل التطبيقات تتبعه خلال 10 دقائق بدون تحديث",
-  "latest": "1.4.2",
+  "latest": "1.4.3",
   "minVersion": "1.0.0",
   "apk": "https://github.com/Alkaraonge/Hammurabi-Releases/releases/latest/download/Hammurabi.apk",
-  "notes": "حمورابي 1.4.2: التحديثات تنزل وتتثبت تلقائياً، وسعر الدولار المحلي يتحدث كل ساعة من مصادر موثوقة.",
+  "notes": "حمورابي 1.4.3: تنبيه «تحديث جديد متوفّر» مع زر حدّث وشريط تقدّم، وقسم «تحديث التطبيق» بالإعدادات.",
   "notice": "",
   "endpoints": {
     "tiles": "https://tiles.openfreemap.org/planet",
@@ -41,10 +41,10 @@
     ],
     "auto": true
   },
-  "latestCode": 9,
+  "latestCode": 10,
   "web": {
-    "v": 15,
-    "minCode": 9,
-    "url": "https://github.com/Alkaraonge/Hammurabi-Releases/releases/download/v1.4.2/web.zip"
+    "v": 16,
+    "minCode": 10,
+    "url": "https://github.com/Alkaraonge/Hammurabi-Releases/releases/download/v1.4.3/web.zip"
   }
 }

@@ -51,8 +51,8 @@
     "notes": "كل الصلاحيات ببداية التطبيق وقسم الصلاحيات، وزر التحديث بأعلى الإعدادات"
   },
   "web": {
-    "v": 20,
+    "v": 21,
     "minCode": 12,
-    "url": "https://github.com/Alkaraonge/Hammurabi-Releases/releases/download/v1.5.1/web.zip"
+    "url": "https://github.com/Alkaraonge/Hammurabi-Releases/releases/download/web-21/web.zip"
   }
 }

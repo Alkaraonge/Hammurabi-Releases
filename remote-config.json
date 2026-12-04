@@ -1,9 +1,9 @@
 {
   "_comment": "إعدادات A-Maps عن بُعد — عدّل هذا الملف على GitHub وكل التطبيقات تتبعه خلال 10 دقائق بدون تحديث",
-  "latest": "1.6.0",
+  "latest": "1.6.1",
   "minVersion": "1.0.0",
-  "apk": "https://github.com/Alkaraonge/Hammurabi-Releases/releases/download/v1.6.0/Hammurabi.apk",
-  "notes": "A-Maps 1.6.0: الاسم الجديد A-Maps، والسهم يتبع اتجاه الهاتف/السيارة حتى وهي واقفة بدون رجفة أو خربطة",
+  "apk": "https://github.com/Alkaraonge/Hammurabi-Releases/releases/download/v1.6.1/A-Maps.apk",
+  "notes": "A-Maps 1.6.1: إكمال تغيير الاسم بكل مكان (ملف A-Maps.apk، رابط amaps://، المستندات)، وإصلاح توقف عند إعدادات قديمة تالفة",
   "notice": "",
   "endpoints": {
     "tiles": "https://tiles.openfreemap.org/planet",
@@ -41,18 +41,18 @@
     ],
     "auto": true
   },
-  "latestCode": 13,
+  "latestCode": 14,
   "rollout": 100,
   "paused": false,
   "pending": {
-    "latest": "1.6.0",
-    "latestCode": 13,
-    "apk": "https://github.com/Alkaraonge/Hammurabi-Releases/releases/download/v1.6.0/Hammurabi.apk",
-    "notes": "A-Maps 1.6.0: الاسم الجديد A-Maps، والسهم يتبع اتجاه الهاتف/السيارة حتى وهي واقفة بدون رجفة أو خربطة"
+    "latest": "1.6.1",
+    "latestCode": 14,
+    "apk": "https://github.com/Alkaraonge/Hammurabi-Releases/releases/download/v1.6.1/A-Maps.apk",
+    "notes": "A-Maps 1.6.1: إكمال تغيير الاسم بكل مكان (ملف A-Maps.apk، رابط amaps://، المستندات)، وإصلاح توقف عند إعدادات قديمة تالفة"
   },
   "web": {
-    "v": 23,
-    "minCode": 13,
-    "url": "https://github.com/Alkaraonge/Hammurabi-Releases/releases/download/v1.6.0/web.zip"
+    "v": 24,
+    "minCode": 14,
+    "url": "https://github.com/Alkaraonge/Hammurabi-Releases/releases/download/v1.6.1/web.zip"
   }
 }

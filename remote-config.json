@@ -51,8 +51,8 @@
     "notes": "A-Maps 1.6.1: إكمال تغيير الاسم بكل مكان (ملف A-Maps.apk، رابط amaps://، المستندات)، وإصلاح توقف عند إعدادات قديمة تالفة"
   },
   "web": {
-    "v": 24,
+    "v": 26,
     "minCode": 14,
-    "url": "https://github.com/Alkaraonge/Hammurabi-Releases/releases/download/v1.6.1/web.zip"
+    "url": "https://github.com/Alkaraonge/Hammurabi-Releases/releases/download/web-26/web.zip"
   }
 }

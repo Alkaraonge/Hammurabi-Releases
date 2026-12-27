@@ -28,9 +28,9 @@
     "official": 1520,
     "market": {
       "baghdad": 168400,
-      "erbil": 168450
+      "erbil": 168400
     },
-    "updated": "2026-12-26T14:05:29Z",
+    "updated": "2026-12-27T07:58:58Z",
     "sources": [
       "شفق نيوز",
       "شفق نيوز (عربي)"
@@ -38,8 +38,8 @@
     "auto": true,
     "baghdadSell": 169000,
     "baghdadBuy": 168000,
-    "erbilSell": 168450,
-    "erbilBuy": 168350
+    "erbilSell": 168400,
+    "erbilBuy": 168300
   },
   "latestCode": 14,
   "rollout": 100,
